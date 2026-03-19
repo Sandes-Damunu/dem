@@ -1,0 +1,14 @@
+{
+  "name": "mochi-dashboard",
+  "version": "1.0.0",
+  "description": "Mochi Virtual Teaching Assistant — Teacher Dashboard (SRS CS-96)",
+  "scripts": {
+    "install-all": "npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently --kill-others-on-fail \"npm --prefix server run dev\" \"npm --prefix client run start\"",
+    "setup": "npm install && npm run install-all && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+

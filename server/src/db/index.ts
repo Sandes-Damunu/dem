@@ -1,0 +1,23 @@
+// ============================================================
+// server/src/db/index.ts
+// PostgreSQL connection pool using 'pg'
+// Equivalent of psycopg2 from SRS tech stack (adapted for Node.js)
+// ============================================================
+
+import { Pool } from 'pg';
+import dotenv   from 'dotenv';
+
+dotenv.config();
+
+const pool = new Pool({
+  host:     process.env.DB_HOST     || 'localhost',
+  port:     Number(process.env.DB_PORT) || 5432,
+  database: process.env.DB_NAME     || 'mochi_db',
+  user:     process.env.DB_USER     || 'postgres',
+  password: process.env.DB_PASSWORD || 'password',
+});
+
+pool.on('connect', () => console.log('📦 PostgreSQL connected'));
+pool.on('error',   (err) => console.error('PostgreSQL error:', err));
+
+export default pool;
